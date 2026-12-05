@@ -32,7 +32,7 @@ export default function ProjectCover({ project, index }: { project: Project; ind
         <div className="pcover-shot">
           <BrowserFrame
             src={project.thumbnail}
-            alt={`${project.title} — homepage screenshot`}
+            alt={`${project.title} — screenshot`}
             host={project.live ? hostOf(project.live) : undefined}
             width={1424}
             height={815}

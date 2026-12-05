@@ -1,7 +1,8 @@
-import { Check, Star } from "lucide-react";
-import type { CSSProperties } from "react";
-import type { Project } from "@/data/portfolio";
+import { ArrowRight, Check, Star } from "lucide-react";
+import { useState, type CSSProperties } from "react";
+import { projects, type Project } from "@/data/portfolio";
 import BrowserFrame from "./BrowserFrame";
+import ProjectDetails from "./ProjectDetails";
 import ProjectLinks from "./ProjectLinks";
 import { getProjectHue, getProjectLabel, getProjectStatus, hostOf } from "./projectMeta";
 import "@/styles/projects.css";
@@ -11,6 +12,7 @@ export default function ProjectFeatured({ project }: { project: Project }) {
   const titleId = `project-${project.id}-title`;
   const style = { "--h": getProjectHue(project) } as CSSProperties;
   const status = getProjectStatus(project);
+  const [open, setOpen] = useState(false);
   const where = project.live ? hostOf(project.live) : project.github ? "GitHub" : "Private";
 
   return (
@@ -65,6 +67,10 @@ export default function ProjectFeatured({ project }: { project: Project }) {
         </ul>
         <div className="pfeatured-actions" data-fx>
           <ProjectLinks project={project} variant="featured" />
+          <button type="button" className="btn btn-ghost" onClick={() => setOpen(true)} aria-haspopup="dialog">
+            View details
+            <ArrowRight size={16} aria-hidden="true" className="btn-arrow" />
+          </button>
         </div>
       </div>
 
@@ -77,7 +83,7 @@ export default function ProjectFeatured({ project }: { project: Project }) {
             <div className="pfeatured-frame">
               <BrowserFrame
                 src={project.thumbnail}
-                alt={`${project.title} — homepage screenshot`}
+                alt={`${project.title} — screenshot`}
                 host={project.live ? hostOf(project.live) : undefined}
                 width={1424}
                 height={815}
@@ -86,6 +92,8 @@ export default function ProjectFeatured({ project }: { project: Project }) {
           )}
         </div>
       </div>
+
+      {open && <ProjectDetails project={project} index={projects.indexOf(project)} onClose={() => setOpen(false)} />}
     </article>
   );
 }
