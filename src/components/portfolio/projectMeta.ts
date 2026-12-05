@@ -2,12 +2,14 @@ import {
   AppWindow,
   BrainCircuit,
   Car,
+  CloudCog,
   Cpu,
   Gamepad2,
   Globe,
   Layers,
   LifeBuoy,
   Plane,
+  ShieldCheck,
   SquareKanban,
   Warehouse,
   Zap,
@@ -34,6 +36,8 @@ export function getProjectIcon(project: Project): LucideIcon {
   if (title.includes("tracker")) return SquareKanban;
   if (title.includes("energy")) return Zap;
   if (has("travel")) return Plane;
+  if (project.category === "DevOps") return CloudCog;
+  if (has("cybersecurity")) return ShieldCheck;
   if (title.includes("auto")) return Car;
   if (project.category === "AI" || has("nlp", "bert", "faiss")) return BrainCircuit;
   if (has("x86 assembly", "low-level programming")) return Cpu;

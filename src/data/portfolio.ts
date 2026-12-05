@@ -1,4 +1,4 @@
-export type ProjectCategory = "Client Work" | "Full Stack" | "AI";
+export type ProjectCategory = "Client Work" | "Full Stack" | "AI" | "DevOps";
 
 export interface Project {
   id: number;
@@ -120,32 +120,36 @@ export const meta = {
 export const skills: SkillGroup[] = [
   {
     category: "Programming Languages",
-    items: ["C", "C++", "Java", "JavaScript", "SQL", "Python", "x86 Assembly"],
+    items: ["C", "C++", "Java", "JavaScript", "TypeScript", "Python", "PHP", "SQL", "Bash", "x86 Assembly"],
   },
   {
     category: "Backend",
-    items: ["Node.js", "Express.js", "Flask", "Django"],
+    items: ["Node.js", "Express.js", "Flask", "Django", "FastAPI", "REST APIs", "Socket.IO", "JWT Auth"],
   },
   {
     category: "AI / Data",
-    items: ["NumPy", "Pandas", "Scikit-learn", "NLP", "BERT"],
+    items: ["NumPy", "Pandas", "Scikit-learn", "NLP", "BERT", "PyTorch", "Sentence-Transformers", "FAISS", "OpenCV", "Streamlit"],
   },
   {
     category: "Frontend",
-    items: ["HTML", "CSS", "Tailwind CSS", "React.js", "Vite"],
+    items: ["HTML", "CSS", "Tailwind CSS", "React.js", "Vite", "React Router", "GSAP"],
   },
   {
     category: "Databases",
-    items: ["PostgreSQL", "MongoDB", "SQL Server"],
+    items: ["PostgreSQL", "MongoDB", "MySQL", "SQL Server", "SQLite"],
   },
   {
     category: "Tools",
-    items: ["Git", "Linux", "GitHub", "VS Code", "Android Studio", "Windows Forms"],
+    items: ["Git", "Linux", "GitHub", "VS Code", "Android Studio", "Windows Forms", "WordPress", "OpenMP", "MPI"],
   },
   // DRAFT: review before publishing.
   {
     category: "DevOps & Cloud",
-    items: ["Docker", "Kubernetes", "Terraform", "CI/CD", "GitHub Actions", "AWS", "GCP", "Nginx"],
+    items: ["Docker", "Docker Compose", "Kubernetes", "Terraform", "CloudFormation", "CI/CD", "GitHub Actions", "AWS", "CloudWatch", "GCP", "Nginx"],
+  },
+  {
+    category: "Testing & Security",
+    items: ["Jest", "pytest", "k6", "SonarCloud", "Snyk", "Trivy", "Gitleaks", "Hadolint"],
   },
   {
     category: "Agentic AI",
@@ -191,6 +195,12 @@ export const tools: ToolItem[] = [
   { name: "MongoDB Compass", category: "Development", use: "Exploring and querying MongoDB collections.", hue: "#3F9F3F" },
   { name: "npm", category: "Development", use: "Package management and project scripts.", hue: "#CB3837" },
   { name: "ESLint", category: "Development", use: "Static analysis and consistent code style.", hue: "#4B32C3" },
+  { name: "Prettier", category: "Development", use: "Consistent code formatting, checked in CI.", hue: "#C596C7", fallback: "code" },
+  { name: "Vite", category: "Development", use: "Fast dev server and production builds for React apps.", hue: "#646CFF" },
+  { name: "Jest", category: "Development", use: "Unit and API tests with coverage thresholds.", hue: "#C21325", fallback: "eval" },
+  { name: "pytest", category: "Development", use: "Automated tests for Python projects.", hue: "#0A9EDC", fallback: "eval" },
+  { name: "Streamlit", category: "Development", use: "Quick interactive interfaces for Python projects.", hue: "#FF4B4B", fallback: "code" },
+  { name: "WordPress", category: "Development", use: "Custom themes and plugins in PHP.", hue: "#21759B", fallback: "code" },
   // DevOps
   { name: "Docker Desktop", category: "DevOps", use: "Building and running containers locally.", hue: "#2496ED", featured: true },
   { name: "Docker Hub", category: "DevOps", use: "Publishing and pulling container images.", hue: "#2496ED" },
@@ -209,9 +219,20 @@ export const tools: ToolItem[] = [
   { name: "Prometheus", category: "DevOps", use: "Metrics collection and alerting.", hue: "#E6522C" },
   { name: "Grafana", category: "DevOps", use: "Dashboards for metrics and logs.", hue: "#F46800" },
   { name: "SonarQube", category: "DevOps", use: "Code quality and security scanning in CI.", hue: "#4E9BCD" },
+  { name: "SonarCloud", category: "DevOps", use: "Hosted code analysis with quality gates in CI.", hue: "#F3702A", fallback: "eval" },
+  { name: "Docker Compose", category: "DevOps", use: "Running multi-container stacks with one command.", hue: "#2496ED", fallback: "server" },
+  { name: "Snyk", category: "DevOps", use: "Scanning dependencies for known vulnerabilities.", hue: "#4C4A73", fallback: "guard" },
+  { name: "Trivy", category: "DevOps", use: "Scanning container images before release.", hue: "#1904DA", fallback: "guard" },
+  { name: "Gitleaks", category: "DevOps", use: "Catching committed secrets in git history.", hue: "#D9534F", fallback: "guard" },
+  { name: "Hadolint", category: "DevOps", use: "Linting Dockerfiles.", hue: "#2496ED", fallback: "code" },
+  { name: "ShellCheck", category: "DevOps", use: "Linting shell scripts.", hue: "#4EAA25", fallback: "code" },
+  { name: "Dependabot", category: "DevOps", use: "Automated dependency update pull requests.", hue: "#025E8C", fallback: "pullrequest" },
+  { name: "k6", category: "DevOps", use: "Load testing and auto-scaling demos.", hue: "#7D64FF", fallback: "gauge" },
   // Cloud
   { name: "AWS", category: "Cloud", use: "Compute, storage, networking and IAM.", hue: "#FF9900", featured: true },
   { name: "Google Cloud (GCP)", category: "Cloud", use: "Compute Engine, Cloud Run and managed storage.", hue: "#4285F4", featured: true },
+  { name: "AWS CloudFormation", category: "Cloud", use: "Defining AWS infrastructure as code.", hue: "#E7157B", fallback: "code" },
+  { name: "Amazon CloudWatch", category: "Cloud", use: "Dashboards, logs and alarms.", hue: "#E7157B", fallback: "gauge" },
   { name: "Vercel", category: "Cloud", use: "Frontend hosting with preview deployments.", hue: "#6B7280" },
   { name: "Firebase", category: "Cloud", use: "Auth, realtime data and hosting for quick builds.", hue: "#FFA000" },
   { name: "Supabase", category: "Cloud", use: "Postgres, auth and storage as a backend.", hue: "#3ECF8E" },
@@ -261,26 +282,26 @@ export const devops: {
       title: "Automate",
       caption: "CI/CD and image registry",
       icon: "automate",
-      tools: [{ name: "GitHub Actions" }, { name: "CI/CD", fallback: "cicd" }, { name: "Docker Hub" }],
+      tools: [{ name: "GitHub Actions" }, { name: "CI/CD", fallback: "cicd" }, { name: "Docker Hub" }, { name: "SonarCloud", fallback: "eval" }, { name: "Trivy", fallback: "guard" }],
     },
     {
       title: "Deploy",
       caption: "Provision and release",
       icon: "deploy",
-      tools: [{ name: "Terraform" }, { name: "Kubernetes" }, { name: "Vercel" }, { name: "Hostinger", fallback: "server" }],
+      tools: [{ name: "Terraform" }, { name: "CloudFormation", fallback: "code" }, { name: "Kubernetes" }, { name: "Vercel" }, { name: "Hostinger", fallback: "server" }],
     },
     {
       title: "Operate",
       caption: "Scale and keep it running",
       icon: "operate",
-      tools: [{ name: "Load Balancer", fallback: "balancer" }, { name: "Nginx" }, { name: "LoadRunner", fallback: "gauge" }, { name: "Linux" }, { name: "Bash" }],
+      tools: [{ name: "Load Balancer", fallback: "balancer" }, { name: "Nginx" }, { name: "LoadRunner", fallback: "gauge" }, { name: "k6", fallback: "gauge" }, { name: "CloudWatch", fallback: "gauge" }, { name: "Linux" }, { name: "Bash" }],
     },
   ],
   clouds: [
     {
       name: "AWS",
       summary: "Cloud infrastructure for hosting, storage and delivery.",
-      services: ["EC2", "S3", "IAM", "CloudFront", "Route 53", "ELB"],
+      services: ["EC2", "S3", "IAM", "VPC", "RDS", "ECR", "ELB", "Auto Scaling", "Lambda", "CloudFormation", "CloudWatch", "CloudFront", "Route 53"],
       hue: "#FF9900",
     },
     {
@@ -377,6 +398,43 @@ export const projects: Project[] = [
       "Automated flight and seat syncing into the portal through an API-key protected endpoint",
       "Tracked bookings from request to confirmation, with payment countdowns, email updates and PDF invoices",
       "Secured the app with hashed passwords, CSRF protection, login throttling and a strict Content Security Policy",
+    ],
+  },
+  {
+    id: 12,
+    title: "Linkly — DevSecOps Pipeline on AWS",
+    description:
+      "A university group project: a small URL shortener built to showcase everything around it. Every change passes a 12-stage GitHub Actions pipeline with security scans before it is rolled out to a highly available, auto-scaling and monitored deployment on AWS, defined as code.",
+    tags: ["AWS", "Docker", "GitHub Actions", "CloudFormation", "Node.js", "Express.js", "PostgreSQL", "Nginx", "Jest", "Trivy", "Snyk", "SonarCloud", "Gitleaks", "k6"],
+    github: "https://github.com/Muhammad-Zaigham-Asif/linkly",
+    live: "",
+    featured: false,
+    category: "DevOps",
+    categories: ["DevOps", "Full Stack"],
+    highlights: [
+      "12-stage pipeline with secret, code, dependency and container image scanning before release",
+      "AWS infrastructure as CloudFormation: load balancer, auto scaling group and RDS in private subnets, with no long-lived AWS keys",
+      "Rolling deploys with automatic rollback when the post-deploy smoke test fails",
+      "In a k6 load test, 65,355 requests ran with no failures while the app scaled from 2 to 4 servers",
+      "Terminating a server under traffic caused no failed requests",
+    ],
+  },
+  {
+    id: 11,
+    title: "PhishGuard — Phishing URL Risk Checker",
+    description:
+      "An information security project built by a team of three. A local web app estimates how risky a link is from its text alone, without ever opening it, and lists plain-language warning signs beside a machine learning score.",
+    tags: ["Python", "Flask", "scikit-learn", "pandas", "SQLite", "pytest", "Cybersecurity"],
+    github: "https://github.com/MuhammadZaighamAsif/Info_Sec_Proj",
+    live: "",
+    featured: false,
+    category: "AI",
+    thumbnail: "/phishguard-app.webp",
+    highlights: [
+      "Wrote the URL feature extraction, warning rules, scan history and Flask API",
+      "Compared Logistic Regression and Random Forest on about 361,000 URLs, split by domain",
+      "Found a format bias in a public phishing dataset that had inflated early scores",
+      "Tested on external data and documented that the model is not reliable enough for real protection",
     ],
   },
   {

@@ -1,5 +1,5 @@
 import { useMemo, useRef, type CSSProperties } from "react";
-import { Bot, Cloud, Code2, Server, BrainCircuit, LayoutGrid, Database, Wrench, type LucideIcon } from "lucide-react";
+import { Bot, Cloud, Code2, Server, BrainCircuit, LayoutGrid, Database, Wrench, ShieldCheck, type LucideIcon } from "lucide-react";
 import { skills } from "@/data/portfolio";
 import SectionHeader from "@/components/ui/SectionHeader";
 import { useGsap } from "@/lib/animations";
@@ -14,6 +14,7 @@ const categoryIcons: Record<string, LucideIcon> = {
   Databases: Database,
   Tools: Wrench,
   "DevOps & Cloud": Cloud,
+  "Testing & Security": ShieldCheck,
   "Agentic AI": Bot,
 };
 

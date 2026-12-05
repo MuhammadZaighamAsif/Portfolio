@@ -14,7 +14,7 @@ import "@/styles/projects-page.css";
 
 gsap.registerPlugin(Flip);
 
-const tabs = ["All", "Featured", "Full Stack", "AI", "Client Work"] as const;
+const tabs = ["All", "Featured", "Full Stack", "AI", "DevOps", "Client Work"] as const;
 type Tab = (typeof tabs)[number];
 
 const getProjectCategory = (project: Project) => {
@@ -49,7 +49,7 @@ function filterProjects(tab: Tab): Project[] {
 }
 
 const PAGE_DESCRIPTION =
-  "Browse every project by Muhammad Zaigham Asif: client websites, full-stack MERN apps and AI tools, with live demos and source code on GitHub.";
+  "Browse every project by Muhammad Zaigham Asif: client websites, full-stack MERN apps, AI tools and DevOps work, with live demos and source code on GitHub.";
 
 const liveCount = projects.filter((p) => p.live).length;
 const repoCount = projects.filter((p) => p.github).length;
@@ -217,7 +217,7 @@ export default function ProjectsPage() {
               All <span className="gradient-text">Projects</span>
             </h1>
             <p className="ppage-lede" data-hero>
-              The complete archive: client websites, full-stack applications, and AI experiments, each with its stack, highlights, and links.
+              The complete archive: client websites, full-stack applications, DevOps pipelines, and AI experiments, each with its stack, highlights, and links.
             </p>
             <dl className="ppage-stats" data-hero>
               <div className="ppage-stat">
