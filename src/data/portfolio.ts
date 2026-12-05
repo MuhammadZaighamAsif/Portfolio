@@ -361,6 +361,25 @@ export const projects: Project[] = [
     ],
   },
   {
+    id: 10,
+    title: "AG Watto Agent Portal — B2B Flight Booking System",
+    description:
+      "A live booking portal for AG Watto Travel & Tour's travel agents. Agents browse group flights with seat counts and fares and send booking requests, while admins and staff manage agents, flights, pricing and every booking from request to confirmation.",
+    tags: ["PHP", "MySQL", "JavaScript", "REST API", "Hostinger", "Travel"],
+    github: "",
+    live: "https://agent.agwattotravel.com/",
+    featured: false,
+    category: "Client Work",
+    categories: ["Client Work", "Full Stack"],
+    thumbnail: "/agwatto-agent-portal.webp",
+    highlights: [
+      "Built admin, staff and agent roles with approval-based registration and per-person permissions",
+      "Automated flight and seat syncing into the portal through an API-key protected endpoint",
+      "Tracked bookings from request to confirmation, with payment countdowns, email updates and PDF invoices",
+      "Secured the app with hashed passwords, CSRF protection, login throttling and a strict Content Security Policy",
+    ],
+  },
+  {
     id: 2,
     title: "Zikr AI — Islamic NLP Chatbot",
     description:
@@ -577,7 +596,7 @@ export const about = {
   title: "Building useful software, end to end",
   paragraphs: [
     "I'm a Software Engineering student at FAST-NUCES Lahore (2023 – 2027) who enjoys turning ideas into products people actually use — from the interface down to the API and database.",
-    "Alongside my degree I've completed three internships, shipped a live MERN website for a real client, and led teams as Project Captain at Quantum Logics. I care about clean code, clear communication and getting things over the line.",
+    "Alongside my degree I've completed three internships, shipped a live MERN website and an agent booking portal for a real client, and led teams as Project Captain at Quantum Logics. I care about clean code, clear communication and getting things over the line.",
   ],
   focus: [
     {
@@ -590,7 +609,7 @@ export const about = {
     },
     {
       title: "Real-world delivery",
-      text: "A live client site, team leadership and measurable performance wins.",
+      text: "Live client work, team leadership and measurable performance wins.",
     },
   ],
 } as const;
