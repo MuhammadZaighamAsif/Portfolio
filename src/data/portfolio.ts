@@ -132,7 +132,7 @@ export const skills: SkillGroup[] = [
   },
   {
     category: "Frontend",
-    items: ["HTML", "CSS", "Tailwind CSS", "React.js", "Vite", "React Router", "GSAP"],
+    items: ["HTML", "CSS", "Tailwind CSS", "React.js", "Next.js", "Vite", "React Router", "GSAP"],
   },
   {
     category: "Databases",
@@ -565,7 +565,7 @@ export const projects: Project[] = [
 export const experience: ExperienceEntry[] = [
   {
     role: "Software Engineer Intern",
-    company: "Exper System Solution",
+    company: "Expert System Solution",
     type: "Internship",
     duration: "08/2026 – Present",
     bullets: [
