@@ -149,7 +149,7 @@ export const skills: SkillGroup[] = [
   },
   {
     category: "Testing & Security",
-    items: ["Jest", "pytest", "k6", "SonarCloud", "Snyk", "Trivy", "Gitleaks", "Hadolint"],
+    items: ["Jest", "pytest", "k6", "LoadRunner", "SonarCloud", "Snyk", "Trivy", "Gitleaks", "Hadolint"],
   },
   {
     category: "Agentic AI",
