@@ -177,7 +177,6 @@ export const tools: ToolItem[] = [
   { name: "Notion", category: "Planning & Docs", use: "Project wikis, specs and personal knowledge base.", hue: "#6B7280", featured: true },
   { name: "Linear", category: "Planning & Docs", use: "Issue tracking, sprints and roadmaps.", hue: "#5E6AD2", featured: true },
   { name: "Jira", category: "Planning & Docs", use: "Agile boards, backlogs and sprint planning.", hue: "#2684FF" },
-  { name: "Trello", category: "Planning & Docs", use: "Lightweight kanban boards for small projects.", hue: "#0079BF" },
   { name: "Google Workspace", category: "Planning & Docs", use: "Docs, Sheets, Drive and Calendar.", hue: "#4285F4" },
   // Design
   { name: "Figma", category: "Design", use: "UI mock-ups, prototypes and design hand-off.", hue: "#F24E1E", featured: true },
@@ -201,6 +200,11 @@ export const tools: ToolItem[] = [
   { name: "pytest", category: "Development", use: "Automated tests for Python projects.", hue: "#0A9EDC", fallback: "eval" },
   { name: "Streamlit", category: "Development", use: "Quick interactive interfaces for Python projects.", hue: "#FF4B4B", fallback: "code" },
   { name: "WordPress", category: "Development", use: "Custom themes and plugins in PHP.", hue: "#21759B", fallback: "code" },
+  { name: "GitHub CLI", category: "Development", use: "Pull requests, repos and workflow runs from the terminal.", hue: "#6B7280", fallback: "code" },
+  { name: "Jupyter Notebook", category: "Development", use: "Data exploration and model experiments in Python.", hue: "#F37626", fallback: "code" },
+  { name: "Visual Studio", category: "Development", use: "Building Windows Forms desktop apps in C++.", hue: "#5C2D91", fallback: "code" },
+  { name: "Playwright", category: "Development", use: "Browser automation for checking pages and flows.", hue: "#2EAD33", fallback: "eval" },
+  { name: "EmailJS", category: "Development", use: "Sending contact-form emails straight from the browser.", hue: "#F57C00", fallback: "plug" },
   // DevOps
   { name: "Docker Desktop", category: "DevOps", use: "Building and running containers locally.", hue: "#2496ED", featured: true },
   { name: "Docker Hub", category: "DevOps", use: "Publishing and pulling container images.", hue: "#2496ED" },
@@ -211,14 +215,7 @@ export const tools: ToolItem[] = [
   { name: "Load Balancer", category: "DevOps", use: "Spreading traffic across instances for availability.", hue: "#7C3AED", fallback: "balancer", featured: true },
   { name: "LoadRunner", category: "DevOps", use: "Load and performance testing under realistic traffic.", hue: "#0F6CBD", fallback: "gauge" },
   { name: "Nginx", category: "DevOps", use: "Reverse proxy, TLS termination and static serving.", hue: "#009639" },
-  { name: "GitLab CI/CD", category: "DevOps", use: "Pipelines and runners on GitLab.", hue: "#FC6D26" },
   { name: "Jenkins", category: "DevOps", use: "Self-hosted automation servers and pipelines.", hue: "#D33833", fallback: "cicd" },
-  { name: "Argo CD", category: "DevOps", use: "GitOps-style continuous delivery to Kubernetes.", hue: "#EF7B4D" },
-  { name: "Helm", category: "DevOps", use: "Packaging and versioning Kubernetes manifests.", hue: "#0F1689" },
-  { name: "Ansible", category: "DevOps", use: "Configuration management and server automation.", hue: "#EE0000" },
-  { name: "Prometheus", category: "DevOps", use: "Metrics collection and alerting.", hue: "#E6522C" },
-  { name: "Grafana", category: "DevOps", use: "Dashboards for metrics and logs.", hue: "#F46800" },
-  { name: "SonarQube", category: "DevOps", use: "Code quality and security scanning in CI.", hue: "#4E9BCD" },
   { name: "SonarCloud", category: "DevOps", use: "Hosted code analysis with quality gates in CI.", hue: "#F3702A", fallback: "eval" },
   { name: "Docker Compose", category: "DevOps", use: "Running multi-container stacks with one command.", hue: "#2496ED", fallback: "server" },
   { name: "Snyk", category: "DevOps", use: "Scanning dependencies for known vulnerabilities.", hue: "#4C4A73", fallback: "guard" },
@@ -233,6 +230,7 @@ export const tools: ToolItem[] = [
   { name: "Google Cloud (GCP)", category: "Cloud", use: "Compute Engine, Cloud Run and managed storage.", hue: "#4285F4", featured: true },
   { name: "AWS CloudFormation", category: "Cloud", use: "Defining AWS infrastructure as code.", hue: "#E7157B", fallback: "code" },
   { name: "Amazon CloudWatch", category: "Cloud", use: "Dashboards, logs and alarms.", hue: "#E7157B", fallback: "gauge" },
+  { name: "AWS CLI", category: "Cloud", use: "Scripting AWS deployments and infrastructure setup.", hue: "#FF9900", fallback: "code" },
   { name: "Vercel", category: "Cloud", use: "Frontend hosting with preview deployments.", hue: "#6B7280" },
   { name: "Firebase", category: "Cloud", use: "Auth, realtime data and hosting for quick builds.", hue: "#FFA000" },
   { name: "Supabase", category: "Cloud", use: "Postgres, auth and storage as a backend.", hue: "#3ECF8E" },
@@ -244,6 +242,8 @@ export const tools: ToolItem[] = [
   { name: "Cursor", category: "AI", use: "AI-assisted editor for larger refactors.", hue: "#6B7280" },
   { name: "Gemini", category: "AI", use: "Multimodal prompts and long-context analysis.", hue: "#4285F4" },
   { name: "Perplexity", category: "AI", use: "Research with cited sources.", hue: "#20808D" },
+  { name: "Claude Code", category: "AI", use: "Terminal and editor coding agent for builds and refactors.", hue: "#D97757", fallback: "agents" },
+  { name: "Kiro", category: "AI", use: "Spec-driven AI IDE for planning and building features.", hue: "#8E5CF5", fallback: "agents" },
   // Agentic AI
   { name: "LangChain", category: "Agentic AI", use: "Chains, tools and retrieval for LLM apps.", hue: "#1C7C54", featured: true },
   { name: "LangGraph", category: "Agentic AI", use: "Stateful, multi-step agent workflows as graphs.", hue: "#1C7C54", fallback: "agents", featured: true },
@@ -251,10 +251,8 @@ export const tools: ToolItem[] = [
   { name: "AutoGen", category: "Agentic AI", use: "Conversational multi-agent frameworks.", hue: "#0078D4", fallback: "agents" },
   { name: "LlamaIndex", category: "Agentic AI", use: "Data connectors and retrieval pipelines.", hue: "#8E5CF5" },
   { name: "Model Context Protocol", category: "Agentic AI", use: "Standard way to give agents tools and context.", hue: "#D97757", fallback: "mcp", featured: true },
-  { name: "n8n", category: "Agentic AI", use: "Workflow automation with AI nodes.", hue: "#EA4B71" },
   { name: "Hugging Face", category: "Agentic AI", use: "Open models, datasets and embeddings.", hue: "#FFB000" },
   { name: "Ollama", category: "Agentic AI", use: "Running open models locally.", hue: "#6B7280" },
-  { name: "Pinecone", category: "Agentic AI", use: "Vector search for retrieval-augmented agents.", hue: "#1B17F5" },
 ];
 
 export const devops: {
@@ -327,7 +325,7 @@ export const agentic: {
       title: "Perceive",
       caption: "Goals, context and data",
       icon: "perceive",
-      tools: [{ name: "Prompts", fallback: "brain" }, { name: "RAG", fallback: "rag" }, { name: "Embeddings", fallback: "database" }, { name: "Pinecone" }],
+      tools: [{ name: "Prompts", fallback: "brain" }, { name: "RAG", fallback: "rag" }, { name: "Embeddings", fallback: "database" }],
     },
     {
       title: "Plan",
@@ -354,7 +352,6 @@ export const agentic: {
     { name: "CrewAI", fallback: "agents" },
     { name: "AutoGen", fallback: "agents" },
     { name: "LlamaIndex" },
-    { name: "n8n" },
     { name: "Hugging Face" },
     { name: "Ollama" },
     { name: "FAISS", fallback: "database" },
@@ -538,7 +535,7 @@ export const projects: Project[] = [
     title: "Energy Scheduling System",
     description:
       "A Windows Forms application for managing and optimizing energy consumption schedules, helping organizations track and reduce energy costs through smart scheduling.",
-    tags: ["C#", "Windows Forms", ".NET", "SQL Server"],
+    tags: ["C++", "Windows Forms", ".NET", "SQL Server"],
     github: "https://github.com/ahmadbuilds/Energy-Consumption-System.git",
     live: "",
     featured: false,
